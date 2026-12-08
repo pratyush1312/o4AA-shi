@@ -24,11 +24,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y libtbb12
           cd "$RUNNER_TEMP"
           archive=blender-4.3.2-linux-x64.tar.xz
           upstream=https://download.blender.org/release/Blender4.3
           curl -fsSLO --retry 3 "$upstream/$archive"
-          curl -fsSLo checksums "$upstream/blender-4.3.2.sha256"
+          curl -fsSLo checksums --retry 5 --retry-all-errors "$upstream/blender-4.3.2.sha256"
           grep -F "$archive" checksums | sha256sum --check -
           tar -xf "$archive"
           echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
