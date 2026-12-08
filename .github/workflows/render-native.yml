@@ -1,0 +1,58 @@
+name: Render Absolute Trust native frames
+on:
+  workflow_dispatch:
+  push:
+    branches: [build/native-4k]
+    paths: [.github/workflows/render-native.yml]
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        batch: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the official Blender 4.3.2 distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          archive=blender-4.3.2-linux-x64.tar.xz
+          upstream=https://download.blender.org/release/Blender4.3
+          curl -fsSLO --retry 3 "$upstream/$archive"
+          curl -fsSLo checksums "$upstream/blender-4.3.2.sha256"
+          grep -F "$archive" checksums | sha256sum --check -
+          tar -xf "$archive"
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Render native camera range and responsive tiers
+        env:
+          BATCH: ${{ matrix.batch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          first=$((1 + 20 * BATCH))
+          last=$((first + 19))
+          mkdir -p "$RUNNER_TEMP/raw"
+          blender -b blender/Absolute_Trust_Revised.blend --python-exit-code 7 --python-expr "import bpy; s=bpy.context.scene; s.cycles.samples=2; s.cycles.use_adaptive_sampling=False; s.cycles.use_denoising=False; s.render.use_persistent_data=True; s.render.image_settings.compression=1; assert (s.render.resolution_x,s.render.resolution_y,s.render.resolution_percentage)==(3840,2160,100)" -o "$RUNNER_TEMP/raw/####" -F PNG -s "$first" -e "$last" -a
+          python3 -m venv "$RUNNER_TEMP/encode"
+          "$RUNNER_TEMP/encode/bin/pip" install --disable-pip-version-check 'numpy<3' Pillow oidn==0.2.1
+          "$RUNNER_TEMP/encode/bin/python" render-source/encode-motion.py "$RUNNER_TEMP/raw" site/media/motion "$(seq -s, "$first" "$last")"
+      - name: Save generated frames on an isolated build branch
+        env:
+          BATCH: ${{ matrix.batch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- site/media/motion
+          git commit -m "Render native camera frames for batch $BATCH"
+          git push origin "HEAD:refs/heads/build-assets/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/$BATCH"

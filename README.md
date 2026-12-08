@@ -2,9 +2,11 @@
 An interactive SHI partner story about agent discovery and its evidence. The original Work campus, employee rig, Okta Spy, camera rail and thermal printer are preserved in the packed Blender project.
 
 ## Run the website
-Use Python 3 and open the address printed by the presenter launcher.
+Clone this repository, start the Python 3 presenter, and open the address it prints.
 
 ```sh
+git clone https://github.com/pratyush1312/o4AA-shi.git
+cd o4AA-shi
 python3 present.py
 ```
 
@@ -16,6 +18,7 @@ The website uses local ES modules. From the repository root, `python3 -m http.se
 - `site/interactive.mjs` implements the source-specific interactions, official references, registration review and receipt. `site/editorial.mjs` controls the web narrative and frame selection. `site/screen.mjs` projects interactive HTML buttons onto the physical workstation monitor.
 - `render-source/` contains the native render, geographic asset and projection tools. Keep Blender 4.3, Python, Pillow and NumPy available. The bundled Open Image Denoise Python pipeline uses `oidn==0.2.1` on Linux x86-64.
 - `site/media/motion/{540,1080,2160}/` holds progressive WebP derivatives and UHD frames. The 2160 tier is rendered at 3840 × 2160. The globe uses licensed public-domain geographic source data.
+- The standard public-runner build in `.github/workflows/render-native.yml` produces 12 independent camera batches on isolated build branches. It leaves the live website and repository default branch untouched.
 - The original published opening is backed up separately. The private hosted site's access configuration is maintained outside this repository.
 
 ## Rebuild camera assets from the packed scene

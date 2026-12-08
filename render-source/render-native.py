@@ -3,6 +3,7 @@ import bpy,sys,os
 from pathlib import Path
 args=sys.argv[sys.argv.index('--')+1:]
 out=Path(args[0]).resolve()
+out.mkdir(parents=True, exist_ok=True)
 s=bpy.context.scene
 s.render.engine='CYCLES'
 s.render.resolution_x=3840;s.render.resolution_y=2160;s.render.resolution_percentage=100

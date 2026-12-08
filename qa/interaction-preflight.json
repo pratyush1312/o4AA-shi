@@ -1,0 +1,160 @@
+{
+  "layouts": [
+    [
+      1440,
+      900,
+      1
+    ],
+    [
+      390,
+      844,
+      2
+    ]
+  ],
+  "errors": [],
+  "frames": {
+    "1440": {
+      "18": [
+        "/frames/0018.webp",
+        960
+      ],
+      "45": [
+        "/frames/0045.webp",
+        960
+      ],
+      "67": [
+        "/frames/0067.webp",
+        960
+      ],
+      "88": [
+        "/frames/0088.webp",
+        960
+      ],
+      "102": [
+        "/frames/0102.webp",
+        960
+      ],
+      "120": [
+        "/frames/0120.webp",
+        960
+      ],
+      "139": [
+        "/frames/0139.webp",
+        960
+      ],
+      "153": [
+        "/frames/0153.webp",
+        960
+      ],
+      "168": [
+        "/frames/0168.webp",
+        960
+      ],
+      "182": [
+        "/frames/0182.webp",
+        960
+      ]
+    },
+    "390": {
+      "18": [
+        "/frames/0018.webp",
+        960
+      ],
+      "45": [
+        "/frames/0045.webp",
+        960
+      ],
+      "67": [
+        "/frames/0067.webp",
+        960
+      ],
+      "88": [
+        "/frames/0088.webp",
+        960
+      ],
+      "102": [
+        "/frames/0102.webp",
+        960
+      ],
+      "120": [
+        "/frames/0120.webp",
+        960
+      ],
+      "139": [
+        "/frames/0139.webp",
+        960
+      ],
+      "153": [
+        "/frames/0153.webp",
+        960
+      ],
+      "168": [
+        "/frames/0168.webp",
+        960
+      ],
+      "182": [
+        "/frames/0182.webp",
+        960
+      ]
+    }
+  },
+  "routes": {
+    "1440": {
+      "inventory": [
+        "aria",
+        "bedrock",
+        "claude",
+        "copilot",
+        "cursor",
+        "grant",
+        "mcp"
+      ],
+      "receipt": [
+        "aria",
+        "bedrock",
+        "claude",
+        "copilot",
+        "cursor",
+        "grant",
+        "mcp"
+      ],
+      "printedFrame": "240",
+      "receiptResolution": "960\u00d7540"
+    },
+    "390": {
+      "inventory": [
+        "aria",
+        "bedrock",
+        "claude",
+        "copilot",
+        "cursor",
+        "grant",
+        "mcp"
+      ],
+      "receipt": [
+        "aria",
+        "bedrock",
+        "claude",
+        "copilot",
+        "cursor",
+        "grant",
+        "mcp"
+      ],
+      "printedFrame": "240",
+      "receiptResolution": "960\u00d7540"
+    }
+  },
+  "screens": [
+    [
+      1440,
+      900,
+      1
+    ],
+    [
+      390,
+      844,
+      2
+    ]
+  ],
+  "reduced_motion": true
+}

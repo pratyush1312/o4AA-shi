@@ -1,4 +1,4 @@
-import {metrics} from './discovery-engine.mjs';
+import {metrics,records} from './discovery-engine.mjs';
 import {mountDiscovery} from './interactive.mjs';
 import {mountWorld} from './world.js';
 import {attachWorkstationSurface} from './screen.mjs';
@@ -9,6 +9,7 @@ function closeNav(){nav.classList.remove('open');menu.setAttribute('aria-expande
 menu.onclick=()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));};
 nav.addEventListener('click',closeNav);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeNav();menu.focus();}});
+$('.loader').hidden=false;
 const world=mountWorld($('#world'));
 const critical=[$('.identity img').decode().catch(()=>{}),world.ready,document.fonts.ready];
 Promise.allSettled(critical).then(()=>$('.loader').classList.add('ready'));
@@ -36,18 +37,20 @@ const apps=[
  ['Cursor','Cursor','Endpoint evidence can identify a local Cursor installation in use. A Cursor Cloud Agent is a separate provider record.'],
  ['Copilot','Microsoft Copilot Studio','A configured Entra ID and Dataverse integration can supply managed-agent metadata. GitHub Copilot on a workstation produces a different kind of evidence.']
 ];
+const sourceIds=['aria','bedrock','claude','cursor','copilot'];
+const evidence=sourceIds.map(id=>records.find(r=>r.id===id));
 const tabs=$('#tool-tabs'),card=$('#tool-card');
 let physicalScreen;
-function showTool(i){physicalScreen?.select(i);[...tabs.children].forEach((tab,index)=>{tab.setAttribute('aria-selected',String(index===i));tab.tabIndex=index===i?0:-1;});card.setAttribute('aria-labelledby','tool-'+i);card.replaceChildren();const h=document.createElement('h3'),p=document.createElement('p');h.textContent=apps[i][1];p.textContent=apps[i][2];card.append(h,p);}
+function showTool(i){physicalScreen?.select(i);[...tabs.children].forEach((tab,index)=>{tab.setAttribute('aria-selected',String(index===i));tab.tabIndex=index===i?0:-1;});card.setAttribute('aria-labelledby','tool-'+i);card.replaceChildren();const h=document.createElement('h3'),p=document.createElement('p');h.textContent=apps[i][1];p.textContent=apps[i][2];const row=document.createElement('dl');row.className='tool-meta';for(const [key,value] of [['Workspace item',evidence[i].name],['Owner',evidence[i].owner]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=value;row.append(dt,dd);}card.append(h,row,p);}
 apps.forEach(([name],i)=>{const b=document.createElement('button');b.id='tool-'+i;b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-controls','tool-card');b.textContent=name;b.onclick=()=>showTool(i);b.onkeydown=e=>{let next;if(e.key==='ArrowRight')next=(i+1)%apps.length;else if(e.key==='ArrowLeft')next=(i+apps.length-1)%apps.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=apps.length-1;else return;e.preventDefault();showTool(next);tabs.children[next].focus();};tabs.append(b);});showTool(0);
-physicalScreen=attachWorkstationSurface($('#camera'),apps,showTool);
+physicalScreen=attachWorkstationSurface($('#camera'),apps,evidence,showTool);
 mountDiscovery($('#discovery-app'));
 const portal=$('#solution'),portalCamera=$('#solution-camera');
 let portalTarget=0,portalLoading=false;
 function drawPortal(n){
  portalTarget=n;if(portalLoading||!highTier||portalCamera.dataset.frame===String(n))return;
  const dir=portal.clientWidth*devicePixelRatio>1950?highTier.uhd:highTier.hd;
- portalLoading=true;decode(dir,n,false).then(img=>{if(n===portalTarget){portalCamera.src=img.src;portalCamera.dataset.frame=n;}}).catch(()=>{}).finally(()=>{portalLoading=false;if(n!==portalTarget)drawPortal(portalTarget);});
+ portalLoading=true;decode(dir,n).then(img=>{if(n===portalTarget){portalCamera.src=img.src;portalCamera.dataset.frame=n;}}).catch(()=>{}).finally(()=>{portalLoading=false;if(n!==portalTarget)drawPortal(portalTarget);});
 }
 const shots=[
  [1,'Enter the','campus.','Cross the courtyard and follow the open doors into Marcus Vance’s workspace.'],
@@ -57,24 +60,35 @@ const shots=[
 ];
 const stage=$('#enterprise'),camera=$('#camera'),copy=$('#journey-copy'),hero=$('.hero');
 const clamp=n=>Math.max(0,Math.min(1,n));
-let highTier=null,lastScene=-1,desired=0,displayed=0,pending=false,inFlight=0,near=false,epoch=0;
+let highTier=null,lastScene=-1,desired=0,displayed=1,pending=false,near=false;
+const loading=new Set();
 const images=new Map(),failures=new Set();
-let mediaQuery=matchMedia('(min-width: 1900px)');
 function tier(){if(!highTier)return 'frames';return (camera.clientWidth*devicePixelRatio>1950?highTier.uhd:camera.clientWidth*devicePixelRatio>960?highTier.hd:highTier.small)||'frames';}
 function url(dir,n){return dir+'/'+String(n).padStart(4,'0')+'.webp';}
-function decode(dir,n,show){
- const key=url(dir,n);let obj=images.get(key);
- if(!obj){const img=new Image();img.decoding='async';img.src=key;obj={img,ready:false,p:img.decode().then(()=>{obj.ready=true;return img;})};images.set(key,obj);obj.p.catch(()=>{images.delete(key);failures.add(key);});if(images.size>24){const [old]=images.keys();images.delete(old);}}
- if(show&&obj.ready){camera.src=obj.img.src;camera.dataset.frame=n;physicalScreen.place(n);displayed=n;}
- return obj.p;
+function decode(dir,n){
+ const key=url(dir,n);const existing=images.get(key);if(existing)return existing;
+ const img=new Image();img.decoding='async';img.src=key;
+ const promise=img.decode().then(()=>img).catch(error=>{images.delete(key);failures.add(key);throw error;});
+ images.set(key,promise);
+ const cap=dir===highTier?.uhd?6:dir===highTier?.hd?12:20;
+ while(images.size>cap)images.delete(images.keys().next().value);
+ return promise;
 }
 function paint(){
- pending=false;if(!near||!desired)return;
- const n=desired;let dir=tier();if(failures.has(url(dir,n)))dir='frames';
- if(camera.getAttribute('src')===url(dir,n)||camera.src.endsWith('/'+url(dir,n)))return;
- if(inFlight>=2)return;
- const captured=epoch;inFlight++;
- decode(dir,n,true).then(img=>{if(desired===n&&captured===epoch){camera.src=img.src;camera.dataset.frame=n;physicalScreen.place(n);displayed=n;}}).catch(()=>{}).finally(()=>{inFlight--;if(near&&(desired!==n||dir!==tier()||!camera.src.endsWith('/'+url(dir,n)))&&!failures.has(url('frames',desired)))queuePaint();});
+ pending=false;if(!near||!desired||loading.size>=2)return;
+ const n=desired;let dir=tier();
+ if(failures.has(url(dir,n)))dir='frames';
+ const key=url(dir,n);
+ if(loading.has(key)||failures.has(key))return;
+ if(camera.src.endsWith('/'+key)&&camera.complete&&camera.naturalWidth){camera.dataset.frame=n;physicalScreen.place(n);displayed=n;return;}
+ loading.add(key);
+ decode(dir,n).then(img=>{
+  const forward=desired>displayed&&n>displayed&&n<=desired;
+  const reverse=desired<displayed&&n<displayed&&n>=desired;
+  if(near&&(n===desired||forward||reverse)){
+   camera.src=img.src;camera.dataset.frame=n;physicalScreen.place(n);displayed=n;
+  }
+ }).catch(()=>{}).finally(()=>{loading.delete(key);queuePaint();});
 }
 function queuePaint(){if(!pending){pending=true;requestAnimationFrame(paint);}}
 function update(){
@@ -85,7 +99,7 @@ function update(){
  const progress=clamp((top-r.top)/(stage.offsetHeight-$('.journey-stick').offsetHeight));
  let n=Math.round(progress*169)+15;const i=n>=145?3:n>=90?2:n>=48?1:0;
  if(reduced.matches)n=[1,60,100,168][i];
- if(n!==desired){desired=n;epoch++;}
+ desired=n;
  if(lastScene!==i){lastScene=i;const [f,one,two,description]=shots[i];copy.replaceChildren();const h=document.createElement('h2'),em=document.createElement('em'),p=document.createElement('p');em.textContent=two;h.append(one+' ',document.createElement('br'),em);p.textContent=description;copy.append(h,p);camera.alt=one+' '+two+' '+description;}
  queuePaint();
 }

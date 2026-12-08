@@ -15,6 +15,7 @@ result={'source':'Original packed Work Blender scene; same camera, action curves
 'frame_count':240,'source_master_pixels':[3840,2160], 'fps_authored':12,
 'render_engine':'Blender 4.3.2 Cycles CPU, native full-resolution rays; original depth-of-field and materials.',
 'color':'AgX to sRGB, full-size OIDN filtering before downsampling',
+'production_runtime':{'local':'Blender 4.3.2 CPU','hosted':'Official Blender 4.3.2 Linux, CPU','hosted_blender_distribution_sha256':'4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6','hosted_scene_commit':'0d7d0097b34fb3e692c51e867ec6b5f8c9390b3a','python_oidn_package':'0.2.1'},
 'photo_samples':16,'motion_samples':2,'upscaling':False,
 'camera_paths_preserved':True,'per_frame':[],'master_stills':[]}
 for name in ('campus','threshold','workspace','spy','printer'):

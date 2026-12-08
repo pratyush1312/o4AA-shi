@@ -9,6 +9,7 @@ parser.add_argument('--out',type=Path,default=Path('revision-qa/results'))
 parser.add_argument('--chrome',default='/tmp/chromium')
 parser.add_argument('--early',action='store_true')
 parser.add_argument('--record',action='store_true')
+parser.add_argument('--layout-pass',action='store_true',help='Exercise desktop interactions during asset production; expected native-frame misses are recorded.')
 args=parser.parse_args();root=args.root.resolve();args.out.mkdir(exist_ok=True,parents=True)
 class Server(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
@@ -28,7 +29,7 @@ def save(page,name):page.screenshot(path=str(args.out/(name+'.jpg')),type='jpeg'
 report={'layouts':[],'errors':[],'frames':{},'routes':{},'screens':[]}
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=args.chrome,args=['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader'],headless=True)
- for w,h,dpr in [(1440,900,1),(1920,1080,1),(3840,2160,1),(390,844,2)]:
+ for w,h,dpr in ([(1440,900,1),(390,844,2)] if args.layout_pass else [(1440,900,1),(1920,1080,1),(3840,2160,1),(390,844,2)]):
   ctx=browser.new_context(viewport={'width':w,'height':h},device_scale_factor=dpr,permissions=['clipboard-read','clipboard-write'],accept_downloads=True)
   page=ctx.new_page();page.set_default_timeout(20000)
   page.on('pageerror',lambda err:report['errors'].append(str(err)))
@@ -46,7 +47,7 @@ with sync_playwright() as pw:
   if w<720:page.get_by_role('button',name='Menu').click()
   page.get_by_role('navigation',name='Main navigation').get_by_text('The problem',exact=True).click()
   page.wait_for_function("location.hash==='#problem'");page.wait_for_timeout(1000)
-  assert page.locator('#unknown').inner_text()=='6,500'
+  page.wait_for_function("document.querySelector('#unknown').textContent==='6,500'")
   page.get_by_text('Scenario assumptions and risk',exact=True).click();assert '$720,000' in page.locator('#economics').inner_text()
   jump(page,'solution');page.get_by_role('link',name='See how Okta solves it').click();page.wait_for_url('**/#enterprise');page.wait_for_timeout(850)
   framePoints=[18,45,67,88,102,120,139,153,168,182]
@@ -88,7 +89,9 @@ with sync_playwright() as pw:
   page.locator('[data-act=reset]').click();assert not ids('[data-record-id]');assert page.locator('[data-act=print]').is_disabled()
   jump(page,'governance');page.get_by_text('Preview the governance storyline',exact=True).click();assert page.locator('#governance details[open] li').count()==6
   assert not external,external
-  assert not failed,failed
+  if args.layout_pass:
+   assert all(name=='media/motion.json' or name.startswith('media/motion/') for status,name in failed),failed
+  else: assert not failed,failed
   assert not report['errors'],report['errors']
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
   report['layouts'].append([w,h,dpr]);ctx.close()

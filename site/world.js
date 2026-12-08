@@ -225,11 +225,30 @@ function loadImage(url){
   return new Promise((resolve,reject)=>{const image=new Image();image.decoding='async';image.onload=()=>resolve(image);image.onerror=()=>reject(Error('World relief failed to load'));image.src=url;});
 }
 export function mountWorld(canvas){
-  let renderer=makeWebGL(canvas);
-  const software=!renderer;
+  let renderer;
+  try{renderer=makeWebGL(canvas);}catch{
+    const fallback=canvas.cloneNode(false);canvas.replaceWith(fallback);canvas=fallback;
+  }
+  const software=!renderer;canvas.dataset.renderer=software?"software":"webgl";
   renderer ||= makeSoftware(canvas);
   if(!renderer)return {setProgress(){},destroy(){},ready:Promise.resolve(false)};
   let destroyed=false,visible=true,pointer=null,lastX=0,lastY=0,yawOffset=0,tiltOffset=0,progress=0,clock=0,last=0,raf=0,textureReady=false,dirty=true;
+  const captions=[['NewYork','New York'],['London','London'],['Bengaluru','Bengaluru'],['Singapore','Singapore']].map(([key,name])=>{
+    const label=document.createElement('span');label.className='map-city';label.textContent=name;label.setAttribute('aria-hidden','true');canvas.parentElement.append(label);return [sites[key],label];
+  });
+  function positionLabels(w,h,r,yaw,tilt,ratio){
+    for(const [a,el] of captions){
+      const x=a[0]*Math.cos(yaw)-a[2]*Math.sin(yaw),z=a[2]*Math.cos(yaw)+a[0]*Math.sin(yaw);
+      const y=a[1]*Math.cos(tilt)-z*Math.sin(tilt),front=a[1]*Math.sin(tilt)+z*Math.cos(tilt);
+      el.hidden=front<.21||w/ratio<510;
+      if(!el.hidden)el.style.transform='translate('+((w/2+r*x)/ratio+8)+'px,'+((h/2-r*y)/ratio+7)+'px)';
+    }
+  }
+  function rotateKeys(event){
+    const offset={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[event.key];
+    if(!offset)return;event.preventDefault();yawOffset+=offset[0];tiltOffset=clamp(tiltOffset+offset[1],-.65,.65);refresh();
+  }
+  canvas.addEventListener('keydown',rotateKeys);
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
   canvas.style.touchAction='pan-y';
   function paint(now){
@@ -246,7 +265,7 @@ export function mountWorld(canvas){
     const tilt=(25-progress*12)*radians+tiltOffset;
     const radius=Math.min(w,h)*(.447+.05*progress);
     if(dirty||!reduce.matches)renderer.draw(w,h,radius,yaw,tilt,clock,dpr);
-    dirty=false;
+    positionLabels(w,h,radius,yaw,tilt,dpr);dirty=false;
     if(!reduce.matches)request();
   }
   function request(){if(!raf&&visible&&!destroyed)raf=requestAnimationFrame(paint);}
@@ -262,9 +281,9 @@ export function mountWorld(canvas){
   const small=loadImage(reliefURL(1536));
   const ready=small.then(image=>{
     if(destroyed)return false;
-    renderer.texture(image);textureReady=true;dirty=true;cancelAnimationFrame(raf);paint(performance.now());
+    renderer.texture(image);canvas.dataset.textureWidth=image.naturalWidth;textureReady=true;dirty=true;cancelAnimationFrame(raf);paint(performance.now());
     if(!software && renderer.maxTexture>=6144 && canvas.getBoundingClientRect().width>650){
-      loadImage(reliefURL(6144)).then(master=>{if(!destroyed){renderer.texture(master);refresh();}}).catch(()=>{});
+      loadImage(reliefURL(6144)).then(master=>{if(!destroyed){renderer.texture(master);canvas.dataset.textureWidth=master.naturalWidth;refresh();}}).catch(()=>{});
     }
     canvas.dataset.worldReady='true';
     return true;
@@ -272,6 +291,6 @@ export function mountWorld(canvas){
   return {
     ready,
     setProgress(value){const next=clamp(Number(value)||0,0,1);if(next!==progress){progress=next;refresh();}},
-    destroy(){destroyed=true;cancelAnimationFrame(raf);observer.disconnect();resize.disconnect();reduce.removeEventListener?.('change',refresh);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',up);renderer.release();}
+    destroy(){captions.forEach(([,e])=>e.remove());canvas.removeEventListener('keydown',rotateKeys);destroyed=true;cancelAnimationFrame(raf);observer.disconnect();resize.disconnect();reduce.removeEventListener?.('change',refresh);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',up);renderer.release();}
   };
 }

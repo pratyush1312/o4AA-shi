@@ -1,15 +1,15 @@
 import {monitorCorners} from './media/monitor-corners.mjs';
 
 // Match a live HTML surface to the evaluated camera and four corners of the Blender display.
-export function attachWorkstationSurface(frameElement, tools, onSelect) {
+export function attachWorkstationSurface(frameElement, tools, evidence, onSelect) {
  const parent=frameElement.parentElement;
  const display=document.createElement('div');
  display.className='projected-monitor';display.hidden=true;
- display.innerHTML='<div class="monitor-chrome"><i></i><span>Marcus’s workspace</span></div><div class="monitor-tabs" role="group" aria-label="Applications on the physical monitor"></div><div class="monitor-main"><div>APPLICATION DIRECTORY</div><h3></h3><p></p></div>';
+ display.innerHTML='<div class="monitor-chrome"><i></i><span>Marcus’s workspace</span></div><div class="monitor-tabs" role="group" aria-label="Applications on the physical monitor"></div><div class="monitor-main"><div class="monitor-section"></div><h3></h3><dl><dt>Workspace item</dt><dd></dd><dt>Account</dt><dd></dd><dt>Environment</dt><dd></dd></dl></div>';
  parent.append(display);
  const tabs=display.querySelector('.monitor-tabs');
  let active=0,current=0;
- function select(i){active=i;display.querySelector('h3').textContent=tools[i][1];display.querySelector('.monitor-main p').textContent=tools[i][2];[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));}
+ function select(i){active=i;display.querySelector('h3').textContent=tools[i][1];const item=evidence[i];display.querySelector('.monitor-section').textContent=i===2||i===3?'LOCAL WORKSPACE':'ENTERPRISE WORKSPACE';const values=[item.name,item.owner,item.platform];display.querySelectorAll('.monitor-main dd').forEach((value,index)=>value.textContent=values[index]);[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));}
  tools.forEach(([name],i)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>onSelect(i);tabs.append(b);});select(0);
  const width=740,height=416;
  function place(frame){
