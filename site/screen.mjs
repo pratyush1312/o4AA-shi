@@ -16,7 +16,7 @@ export function attachWorkstationSurface(frameElement, tools, evidence, onSelect
   current=frame;const corners=monitorCorners[frame];const shown=corners&&frame>=99&&frame<=141;
   display.hidden=!shown;if(!shown)return;
   const w=parent.clientWidth,h=parent.clientHeight;
-  const rw=Math.max(w,h*16/9),rh=rw*9/16;
+  const rw=Math.min(w,h*16/9),rh=rw*9/16;
   const pts=corners.map(([x,y])=>[x*rw+(w-rw)/2,y*rh+(h-rh)/2]);
   const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=pts;
   const sx=x0-x1+x2-x3,sy=y0-y1+y2-y3;

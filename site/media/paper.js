@@ -30,7 +30,8 @@ function printTexture(records) {
   line('FIELD INVENTORY',112,76,700);
   line('Absolute Trust / Discovery',176,40);
   rule(216);
-  line('ILLUSTRATIVE WORKSPACE',286,37,700);
+  line('ILLUSTRATIVE WORKSPACE',265,33,700);
+  line('Observed owner: Marcus Vance',308,29);
   line(records.length+' evidence record'+(records.length===1?'':'s'),349,38);
   let y=390;
   for (const [tag,heading] of groupNames) {
@@ -40,7 +41,7 @@ function printTexture(records) {
     line(heading.toUpperCase(), y,34,700); y+=54;
     for (const row of rows) {
       line(row.name,y,45,700); y+=46;
-      line(row.platform,y,30); y+=52;
+      line(row.source.toUpperCase()+' / '+row.platform,y,27); y+=52;
     }
     y+=16;
   }

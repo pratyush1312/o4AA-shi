@@ -1,0 +1,58 @@
+{
+  "layouts": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "receiptSource": 3840,
+      "passed": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "receiptSource": 3840,
+      "passed": true
+    },
+    {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "dpr": 1,
+      "receiptSource": 3840,
+      "passed": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "receiptSource": 3840,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "checks": [
+    "forward/reverse scroll",
+    "four source actions",
+    "deduplication",
+    "receipt text and native UHD source",
+    "copy control (clipboard readback not verified)",
+    "staged registration",
+    "explicit activation",
+    "allow/deny policy",
+    "gateway comparison",
+    "scoped revocation",
+    "presenter",
+    "reset",
+    "reduced motion",
+    "overflow"
+  ]
+}
