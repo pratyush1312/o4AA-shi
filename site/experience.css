@@ -5,3 +5,5 @@
 
 #workspace .panel{margin-left:0;max-width:380px}#workspace h2{font-size:48px}@media(max-width:760px){#workspace .panel{max-width:100%}}
 .copy{position:fixed;left:4vw;bottom:7vh;opacity:0;pointer-events:none;transition:opacity .18s}.active>.copy{opacity:1;pointer-events:auto}.copy.right{left:auto;right:4vw}.copy.wide{left:50%;transform:translateX(-50%);width:min(1000px,92vw)}#workspace .panel{left:4vw;right:auto}.hero{width:min(850px,92vw)}@media(max-width:760px){.copy,.copy.right,#workspace .panel{left:15px;right:15px;bottom:20px;width:auto}.copy.wide{left:15px;right:15px;transform:none;width:auto}}
+
+header .brand{gap:10px}header .brand span{border:0;padding-left:0}header .brand img{flex-shrink:0}@media(max-width:760px){header .brand span{font-size:15px}}
