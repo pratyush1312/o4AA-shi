@@ -1,0 +1,6 @@
+Map content: Natural Earth II, 1:50m shaded relief and water (10,800 × 5,400) and Natural Earth 1:50m land polygons, both public domain. Cartographic material locally graded for this experience. The enterprise locations and animated traffic paths are illustrative.
+https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-2/
+https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/
+https://www.naturalearthdata.com/about/terms-of-use/
+
+The local hero map textures are 6144 × 3072 and 1536 × 768. The analytical sphere, light, coast relief, great-circle route geometry and independently moving traffic points are projected by the browser. CSS sizing is independent of map texture resolution. The canvas adapts to device pixel ratio with a 4096-pixel maximum dimension; a CPU fallback favors responsiveness at lower detail. Camera progress and pointer rotation work with either path.

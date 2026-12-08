@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.blend1
+work/
+review-results/
+.DS_Store
