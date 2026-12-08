@@ -1,0 +1,308 @@
+{
+  "layouts": [
+    [
+      1440,
+      900,
+      1
+    ],
+    [
+      1920,
+      1080,
+      1
+    ],
+    [
+      3840,
+      2160,
+      1
+    ],
+    [
+      390,
+      844,
+      2
+    ]
+  ],
+  "errors": [],
+  "frames": {
+    "1440": {
+      "18": [
+        "/media/motion/1080/0018.webp",
+        1920
+      ],
+      "45": [
+        "/media/motion/1080/0045.webp",
+        1920
+      ],
+      "67": [
+        "/media/motion/1080/0067.webp",
+        1920
+      ],
+      "88": [
+        "/media/motion/1080/0088.webp",
+        1920
+      ],
+      "102": [
+        "/media/motion/1080/0102.webp",
+        1920
+      ],
+      "120": [
+        "/media/motion/1080/0120.webp",
+        1920
+      ],
+      "139": [
+        "/media/motion/1080/0139.webp",
+        1920
+      ],
+      "153": [
+        "/media/motion/1080/0153.webp",
+        1920
+      ],
+      "168": [
+        "/media/motion/1080/0168.webp",
+        1920
+      ],
+      "182": [
+        "/media/motion/1080/0182.webp",
+        1920
+      ]
+    },
+    "1920": {
+      "18": [
+        "/media/motion/1080/0018.webp",
+        1920
+      ],
+      "45": [
+        "/media/motion/1080/0045.webp",
+        1920
+      ],
+      "67": [
+        "/media/motion/1080/0067.webp",
+        1920
+      ],
+      "88": [
+        "/media/motion/1080/0088.webp",
+        1920
+      ],
+      "102": [
+        "/media/motion/1080/0102.webp",
+        1920
+      ],
+      "120": [
+        "/media/motion/1080/0120.webp",
+        1920
+      ],
+      "139": [
+        "/media/motion/1080/0139.webp",
+        1920
+      ],
+      "153": [
+        "/media/motion/1080/0153.webp",
+        1920
+      ],
+      "168": [
+        "/media/motion/1080/0168.webp",
+        1920
+      ],
+      "182": [
+        "/media/motion/1080/0182.webp",
+        1920
+      ]
+    },
+    "3840": {
+      "18": [
+        "/media/motion/2160/0018.webp",
+        3840
+      ],
+      "45": [
+        "/media/motion/2160/0045.webp",
+        3840
+      ],
+      "67": [
+        "/media/motion/2160/0067.webp",
+        3840
+      ],
+      "88": [
+        "/media/motion/2160/0088.webp",
+        3840
+      ],
+      "102": [
+        "/media/motion/2160/0102.webp",
+        3840
+      ],
+      "120": [
+        "/media/motion/2160/0120.webp",
+        3840
+      ],
+      "139": [
+        "/media/motion/2160/0139.webp",
+        3840
+      ],
+      "153": [
+        "/media/motion/2160/0153.webp",
+        3840
+      ],
+      "168": [
+        "/media/motion/2160/0168.webp",
+        3840
+      ],
+      "182": [
+        "/media/motion/2160/0182.webp",
+        3840
+      ]
+    },
+    "390": {
+      "18": [
+        "/media/motion/540/0018.webp",
+        960
+      ],
+      "45": [
+        "/media/motion/540/0045.webp",
+        960
+      ],
+      "67": [
+        "/media/motion/540/0067.webp",
+        960
+      ],
+      "88": [
+        "/media/motion/540/0088.webp",
+        960
+      ],
+      "102": [
+        "/media/motion/540/0102.webp",
+        960
+      ],
+      "120": [
+        "/media/motion/540/0120.webp",
+        960
+      ],
+      "139": [
+        "/media/motion/540/0139.webp",
+        960
+      ],
+      "153": [
+        "/media/motion/540/0153.webp",
+        960
+      ],
+      "168": [
+        "/media/motion/540/0168.webp",
+        960
+      ],
+      "182": [
+        "/media/motion/540/0182.webp",
+        960
+      ]
+    }
+  },
+  "routes": {
+    "1440": {
+      "inventory": [
+        "aria",
+        "bedrock",
+        "claude",
+        "copilot",
+        "cursor",
+        "grant",
+        "mcp"
+      ],
+      "receipt": [
+        "aria",
+        "bedrock",
+        "claude",
+        "copilot",
+        "cursor",
+        "grant",
+        "mcp"
+      ],
+      "printedFrame": "240",
+      "receiptResolution": "960\u00d7540"
+    },
+    "1920": {
+      "inventory": [
+        "aria",
+        "bedrock",
+        "claude",
+        "copilot",
+        "cursor",
+        "grant",
+        "mcp"
+      ],
+      "receipt": [
+        "aria",
+        "bedrock",
+        "claude",
+        "copilot",
+        "cursor",
+        "grant",
+        "mcp"
+      ],
+      "printedFrame": "240",
+      "receiptResolution": "960\u00d7540"
+    },
+    "3840": {
+      "inventory": [
+        "aria",
+        "bedrock",
+        "claude",
+        "copilot",
+        "cursor",
+        "grant",
+        "mcp"
+      ],
+      "receipt": [
+        "aria",
+        "bedrock",
+        "claude",
+        "copilot",
+        "cursor",
+        "grant",
+        "mcp"
+      ],
+      "printedFrame": "240",
+      "receiptResolution": "960\u00d7540"
+    },
+    "390": {
+      "inventory": [
+        "aria",
+        "bedrock",
+        "claude",
+        "copilot",
+        "cursor",
+        "grant",
+        "mcp"
+      ],
+      "receipt": [
+        "aria",
+        "bedrock",
+        "claude",
+        "copilot",
+        "cursor",
+        "grant",
+        "mcp"
+      ],
+      "printedFrame": "240",
+      "receiptResolution": "960\u00d7540"
+    }
+  },
+  "screens": [
+    [
+      1440,
+      900,
+      1
+    ],
+    [
+      1920,
+      1080,
+      1
+    ],
+    [
+      3840,
+      2160,
+      1
+    ],
+    [
+      390,
+      844,
+      2
+    ]
+  ],
+  "reduced_motion": true
+}

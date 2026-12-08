@@ -1,0 +1,22 @@
+{
+  "source": "extracted presenter ZIP",
+  "browser": "131.0.6778.0",
+  "external_requests": [],
+  "failed_responses": [],
+  "javascript_errors": [],
+  "completed_routes": [
+    "browser",
+    "endpoint",
+    "managed",
+    "import"
+  ],
+  "repeat_route_counts": [
+    1,
+    4,
+    6,
+    7
+  ],
+  "receipt_records": 7,
+  "printer_final_frame": 240,
+  "reset_records": 0
+}
