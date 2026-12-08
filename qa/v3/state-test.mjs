@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {createStore,receipt} from '../site/state.mjs';
+import {createStore,receipt} from '../../site/state.mjs';
 const s=createStore();assert.throws(()=>s.dispatch('activate'));assert.throws(()=>s.dispatch('register'));assert.throws(()=>s.dispatch('printDiscovery'));
 for(const source of ['browser','endpoint','managed','import']){s.dispatch('discover',source);s.dispatch('discover',source);}
 assert.equal(s.snapshot().findings.length,7);assert.equal(s.snapshot().findings.filter(r=>r.kind==='agent').length,3);
